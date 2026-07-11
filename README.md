@@ -20,8 +20,8 @@ Example script:
 #!/bin/bash
 
 while true; do
-    echo "Service is running..."
-    sleep 10
+  echo "Dummy service is running..." >> /var/log/dummy-service.log
+  sleep 10
 done
 ```
 
@@ -52,12 +52,11 @@ Add the following contents:
 ```ini
 [Unit]
 Description=My Background Service
-After=network.target
 
 [Service]
 Type=simple
 ExecStart=/usr/local/bin/my-script.sh
-WorkingDirectory=/home/sam
+WorkingDirectory=/home/user
 User=sam
 
 Restart=always
@@ -67,7 +66,7 @@ RestartSec=5
 WantedBy=multi-user.target
 ```
 
-> Replace `sam` with your Linux username.
+> Replace `user` with your Linux username.
 
 ---
 
@@ -248,7 +247,7 @@ ExecStart=/usr/local/bin/my-script.sh config.json
 ### WorkingDirectory
 
 ```ini
-WorkingDirectory=/home/sam
+WorkingDirectory=/home/user
 ```
 
 Sets the current working directory before executing the command.
@@ -264,7 +263,7 @@ cat config.json
 will look for
 
 ```
-/home/sam/config.json
+/home/user/config.json
 ```
 
 Absolute paths are unaffected.
@@ -274,7 +273,7 @@ Absolute paths are unaffected.
 ### User
 
 ```ini
-User=sam
+User=user
 ```
 
 Runs the service as the specified user instead of root.
@@ -403,3 +402,8 @@ Wait 5 seconds  │
 - `man systemd.service`
 - `man systemctl`
 - `man journalctl`
+
+# Roadmap.sh Project
+```
+https://roadmap.sh/projects/dummy-systemd-service
+```
